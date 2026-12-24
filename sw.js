@@ -1,4 +1,4 @@
-const CACHE = 'medtrack-v3';
+const CACHE = 'medtrack-v4';
 const ASSETS = [
   './',
   './index.html',
