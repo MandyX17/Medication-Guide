@@ -1,7 +1,7 @@
 {
-  "name": "用药记录 · 14天28顿",
-  "short_name": "用药记录",
-  "description": "14 天 28 顿用药打卡与餐时推算",
+  "name": "Medication Guide",
+  "short_name": "Medication Guide",
+  "description": "14-day, 28-dose medication tracker with meal-based timing",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

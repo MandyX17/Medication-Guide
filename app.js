@@ -767,7 +767,7 @@
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = '用药记录-' + todayStr() + '.json';
+      a.download = 'Medication-Guide-' + todayStr() + '.json';
       a.click();
       URL.revokeObjectURL(a.href);
       toast('已导出备份');
