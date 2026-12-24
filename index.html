@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#C23B3B">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="用药记录">
+  <meta name="description" content="14 天 28 顿用药记录与餐时推算">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>用药记录</title>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand">用药记录</div>
+        <div class="brand-sub" id="topbarSub"></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btnRemind" aria-label="提醒文案" title="提醒文案">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        </button>
+        <button class="icon-btn" id="btnMeds" aria-label="药品设置" title="药品设置">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18" cy="18" r="2"/></svg>
+        </button>
+        <button class="icon-btn" id="btnData" aria-label="数据备份" title="数据备份">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="card progress-card" aria-label="疗程进度">
+      <div class="progress-head">
+        <div>
+          <div class="eyebrow" id="dayBadge"></div>
+          <div class="big-count"><span id="doneCount">1</span><span class="big-count-total"> / 28 颗</span></div>
+          <div class="encourage" id="encourage"></div>
+        </div>
+        <div class="progress-side">
+          <div class="side-line" id="dayProgress"></div>
+          <div class="side-line muted" id="endDate"></div>
+        </div>
+      </div>
+      <div class="pill-grid" id="pillGrid"></div>
+      <div class="progress-foot">
+        <span id="missedStat"></span>
+        <span class="legend"><i class="legend-done"></i>已坚持 <i class="legend-todo"></i>待完成</span>
+      </div>
+    </section>
+
+    <section class="card date-bar" aria-label="日期切换">
+      <button class="nav-btn" id="btnPrevDay" aria-label="前一天">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <div class="date-center">
+        <div class="date-title" id="dateTitle"></div>
+        <div class="date-sub" id="dateSub"></div>
+      </div>
+      <button class="nav-btn" id="btnNextDay" aria-label="后一天">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </section>
+
+    <div id="timeline"></div>
+
+    <section class="card" id="upcoming"></section>
+
+    <section class="card" id="observations"></section>
+
+    <footer class="foot-note">用药时间与剂量以医嘱为准 · 数据仅保存在本机</footer>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="sheet-head">
+        <h2 id="modalTitle"></h2>
+        <button class="icon-btn" id="btnCloseModal" aria-label="关闭">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="sheet-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

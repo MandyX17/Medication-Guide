@@ -1,0 +1,15 @@
+{
+  "name": "用药记录 · 14天28顿",
+  "short_name": "用药记录",
+  "description": "14 天 28 顿用药打卡与餐时推算",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF6F3",
+  "theme_color": "#C23B3B",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
