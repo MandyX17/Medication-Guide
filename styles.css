@@ -92,53 +92,54 @@ button { cursor: pointer; }
 .pill-grid {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 12px 4px;
-  margin: 18px 0 14px;
+  gap: 16px 3px;
+  margin: 16px 0 14px;
 }
-.pill-day { display: flex; gap: 4px; align-items: center; justify-content: center; }
+.pill-day { display: flex; gap: 5px; align-items: center; justify-content: center; height: 24px; }
 .pill {
   position: relative;
-  width: 17px; height: 17px;
+  width: 17px; height: 9px;
   flex: none;
-  border-radius: 50%;
+  border-radius: 999px;
   padding: 0;
   border: 1px solid #8E2A2A;
+  transform: rotate(-35deg);
   background:
-    radial-gradient(circle at 32% 26%, rgba(255,255,255,.96) 0 13%, rgba(255,255,255,0) 38%),
-    radial-gradient(circle at 68% 76%, #A93030 0%, var(--red) 52%, #DC6A62 100%);
-  box-shadow: inset -2px -2px 3px rgba(110,28,28,.3), inset 1px 1px 2px rgba(255,255,255,.8), 0 1px 2px rgba(142,42,42,.28);
+    linear-gradient(180deg, rgba(255,255,255,.42) 0 26%, rgba(255,255,255,0) 62%),
+    linear-gradient(100deg, #FFFFFF 0 48%, #C23B3B 48% 100%);
+  box-shadow: inset -1px -1px 2px rgba(110,28,28,.32), inset 1px 1px 1px rgba(255,255,255,.95), 0 1px 2px rgba(142,42,42,.22);
   transition: transform .15s, box-shadow .2s;
 }
 .pill::before {
   content: "";
   position: absolute;
-  left: 2px; top: 3px;
-  width: 4px; height: 3px;
-  border-radius: 50%;
-  background: rgba(255,255,255,.92);
-  transform: rotate(-30deg);
+  left: 3px; top: 1.5px;
+  width: 4px; height: 1.5px;
+  border-radius: 2px;
+  background: rgba(255,255,255,.95);
 }
-.pill:active { transform: scale(.92); }
+.pill:active { transform: rotate(-35deg) scale(.92); }
 .pill.todo {
   border-color: #D8C4BE;
   background:
-    radial-gradient(circle at 32% 26%, #FFFFFF 0 18%, #F3E9E5 62%, #E2D2CC 100%);
-  box-shadow: inset -1px -2px 2px rgba(120,90,85,.14), 0 1px 1px rgba(120,90,85,.08);
+    linear-gradient(180deg, rgba(255,255,255,.8) 0 30%, rgba(255,255,255,0) 65%),
+    linear-gradient(100deg, #FFFFFF 0 48%, #EBDFDB 48% 100%);
+  box-shadow: inset -1px -1px 2px rgba(120,90,85,.12), 0 1px 1px rgba(120,90,85,.08);
 }
-.pill.todo::before { background: rgba(255,255,255,.95); }
+.pill.todo::before { background: rgba(255,255,255,.98); }
 .pill.next {
   border-color: var(--red);
-  box-shadow: 0 0 0 3px var(--red-soft), inset -1px -2px 2px rgba(194,59,59,.18);
+  box-shadow: 0 0 0 3px var(--red-soft), inset -1px -1px 2px rgba(194,59,59,.18);
   animation: breathe 2.4s ease-in-out infinite;
 }
 @keyframes breathe {
-  0%, 100% { box-shadow: 0 0 0 2px var(--red-soft), inset -1px -2px 2px rgba(194,59,59,.18); }
-  50% { box-shadow: 0 0 0 5px var(--red-soft), inset -1px -2px 2px rgba(194,59,59,.18); }
+  0%, 100% { box-shadow: 0 0 0 2px var(--red-soft), inset -1px -1px 2px rgba(194,59,59,.18); }
+  50% { box-shadow: 0 0 0 5px var(--red-soft), inset -1px -1px 2px rgba(194,59,59,.18); }
 }
 .pill.flagged::after {
   content: "";
   position: absolute;
-  right: -2px; bottom: -1px;
+  right: -2px; bottom: -2px;
   width: 6px; height: 6px;
   border-radius: 50%;
   background: var(--red-deep);
@@ -151,15 +152,20 @@ button { cursor: pointer; }
   padding-top: 10px;
 }
 .legend { display: inline-flex; align-items: center; gap: 5px; }
-.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; vertical-align: -1px; }
+.legend i { display: inline-block; width: 15px; height: 8px; border-radius: 999px; vertical-align: -1px; transform: rotate(-35deg); }
 .legend-done {
-  background: radial-gradient(circle at 30% 26%, #fff 0 14%, rgba(255,255,255,0) 40%), radial-gradient(circle at 68% 76%, #A93030 0%, var(--red) 55%, #DC6A62 100%);
+  background: linear-gradient(100deg, #FFFFFF 0 48%, #C23B3B 48% 100%);
   border: 1px solid #8E2A2A;
 }
 .legend-todo {
-  background: radial-gradient(circle at 32% 26%, #fff 0 18%, #F3E9E5 62%, #E2D2CC 100%);
+  background: linear-gradient(100deg, #FFFFFF 0 48%, #EBDFDB 48% 100%);
   border: 1px solid #D8C4BE;
   margin-left: 6px;
+}
+@media (max-width: 360px) {
+  .pill { width: 15px; height: 8px; }
+  .pill-day { gap: 4px; }
+  .pill-grid { gap: 14px 2px; }
 }
 
 /* 日期切换 */
