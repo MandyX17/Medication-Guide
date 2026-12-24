@@ -4,8 +4,14 @@
   const STORAGE_KEY = 'medtrack_v1';
   const START_DATE = '2026-12-23';
   const TOTAL_DOSES = 28;
-  const STATE_VERSION = 3;
-  const PRESET_MEDS = ['呋喃唑酮片', '利福昔明干混悬剂', '富马酸伏诺拉生片', '枸橼酸铋钾胶囊', '复方消化酶胶囊'];
+  const STATE_VERSION = 4;
+  const PRESET_MEDS = [
+    { id: 'preset1', name: '呋喃唑酮片', meals: ['breakfast', 'dinner'], timing: 'after', minutes: 30, doseQty: '1', doseUnit: '片' },
+    { id: 'preset2', name: '利福昔明干混悬剂', meals: ['breakfast', 'dinner'], timing: 'after', minutes: 30, doseQty: '2', doseUnit: '袋' },
+    { id: 'preset3', name: '富马酸伏诺拉生片', meals: ['breakfast', 'dinner'], timing: 'before', minutes: 30, doseQty: '1', doseUnit: '片' },
+    { id: 'preset4', name: '枸橼酸铋钾胶囊', meals: ['breakfast', 'dinner'], timing: 'before', minutes: 30, doseQty: '2', doseUnit: '片' },
+    { id: 'preset5', name: '复方嗜酸乳杆菌片', meals: ['breakfast', 'dinner'], timing: 'after', minutes: 150, doseQty: '2', doseUnit: '片' }
+  ];
   const UNIT_CHIPS = ['片', '粒', '袋', '包', '支', 'ml'];
   const MEALS = [
     { key: 'breakfast', name: '早餐', slot: 1 },
@@ -115,11 +121,20 @@
 
   // ---------- 状态与迁移 ----------
   function makePresetMeds() {
-    return PRESET_MEDS.map(function (name, i) {
-      return {
-        id: 'preset' + (i + 1), name: name, meals: [],
-        timing: '', minutes: null, doseQty: '', doseUnit: '', enabled: true
-      };
+    return PRESET_MEDS.map(function (p) {
+      return Object.assign({ enabled: true }, p, { meals: p.meals.slice() });
+    });
+  }
+  function applyPresetRules(meds) {
+    meds.forEach(function (m) {
+      if (m.name === '复方消化酶胶囊') m.name = '复方嗜酸乳杆菌片';
+      const preset = PRESET_MEDS.find(function (p) { return p.name === m.name; });
+      if (preset) {
+        Object.assign(m, {
+          meals: preset.meals.slice(), timing: preset.timing, minutes: preset.minutes,
+          doseQty: preset.doseQty, doseUnit: preset.doseUnit
+        });
+      }
     });
   }
   function defaultState() {
@@ -198,6 +213,7 @@
     if (!merged.checks || typeof merged.checks !== 'object') merged.checks = {};
     if (!Array.isArray(merged.observations)) merged.observations = [];
     if (!Array.isArray(merged.completedDoses)) merged.completedDoses = [1];
+    if (!parsed.version || parsed.version < 4) applyPresetRules(merged.meds);
     merged.version = STATE_VERSION;
     return merged;
   }
