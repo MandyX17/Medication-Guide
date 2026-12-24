@@ -635,18 +635,33 @@
       return;
     }
     const med = (medId && readyMeds.find(function (m) { return m.id === medId; })) || readyMeds[0];
-    const anchor = getAnchor(selectedDate, mealKey);
-    const inverse = anchor ? shiftMinutes(anchor.time, -medOffset(med)) : '（尚未记录用餐时间）';
-    const p = plannedTime(selectedDate, mealKey, med);
+    const p = plannedTime(selectedDate, mealKey, med) || nowTime();
+    const inverse = shiftMinutes(p, -medOffset(med));
     openModal('按用药时间推算 · ' + esc(mealName(mealKey)),
       '<div class="field"><label>① 选哪副药</label><select class="select" id="drugTimeMed">' +
       readyMeds.map(function (m) {
         return '<option value="' + esc(m.id) + '"' + (m.id === med.id ? ' selected' : '') + '>' + esc(m.name) + (doseText(m) ? ' ' + esc(doseText(m)) : '') + '（' + ruleShort(m) + '）</option>';
       }).join('') + '</select></div>' +
       '<div class="field"><label>② 实际几点吃的？输入后反推本餐用餐时间，并算出其余药的时刻</label>' +
-      '<input class="input" type="time" id="drugTimeInput" value="' + (p || nowTime()) + '"></div>' +
-      '<div class="field"><label>推算依据</label><div class="remind-text">所选药品为' + (med.timing === 'before' ? '饭前' : '饭后') + ' ' + med.minutes + 'min，由此反推' + esc(mealName(mealKey)) + '时间：' + esc(inverse) + '</div></div>' +
+      '<input class="input" type="time" id="drugTimeInput" value="' + esc(p) + '"></div>' +
+      '<div class="field"><label>推算依据</label><div class="remind-text" id="inverseHint" data-meal="' + mealKey + '">所选药品为' + (med.timing === 'before' ? '饭前' : '饭后') + ' ' + med.minutes + 'min，按 ' + esc(p) + ' 反推' + esc(mealName(mealKey)) + '时间：' + esc(inverse) + '</div></div>' +
       '<div class="btn-row"><button class="btn ghost" data-act="close">取消</button><button class="btn" data-act="save-drugtime" data-meal="' + mealKey + '">保存并标记已服</button></div>');
+  }
+
+  function updateInverseHint() {
+    const hint = document.getElementById('inverseHint');
+    const sel = document.getElementById('drugTimeMed');
+    const timeInput = document.getElementById('drugTimeInput');
+    if (!hint || !sel || !timeInput) return;
+    const med = state.meds.find(function (m) { return m.id === sel.value; });
+    const v = timeInput.value;
+    if (!med || !v || medOffset(med) === null) {
+      hint.textContent = '选择药品并输入服药时间后，自动显示反推结果';
+      return;
+    }
+    const derived = shiftMinutes(v, -medOffset(med));
+    hint.textContent = '所选药品为' + (med.timing === 'before' ? '饭前' : '饭后') + ' ' + med.minutes +
+      'min，按 ' + v + ' 反推' + mealName(hint.dataset.meal) + '时间：' + derived;
   }
 
   function renderMedsModal(editId) {
@@ -817,10 +832,10 @@
     if (act === 'drugtime') { openDrugTimeModal(mealKey, medId); return; }
     if (act === 'save-meal') {
       const v = document.getElementById('mealTimeInput').value;
-      if (!v) return;
+      if (!v) { toast('请先填写用餐时间'); return; }
       if (!state.mealTimes[selectedDate]) state.mealTimes[selectedDate] = {};
       state.mealTimes[selectedDate][mealKey] = { time: v, source: 'actual' };
-      renderAll(); closeModal(); toast('已重算本餐用药时间');
+      closeModal(); renderAll(); toast('已重算本餐用药时间');
       return;
     }
     if (act === 'save-drugtime') {
@@ -828,13 +843,13 @@
       const sel = document.getElementById('drugTimeMed');
       const chosenId = sel ? sel.value : medId;
       const med = state.meds.find(function (m) { return m.id === chosenId; });
-      if (!v || !med || !ruleReady(med)) return;
+      if (!v || !med || !ruleReady(med)) { toast('请先选择药品并填写服药时间'); return; }
       const derived = shiftMinutes(v, -medOffset(med));
       if (!state.mealTimes[selectedDate]) state.mealTimes[selectedDate] = {};
       state.mealTimes[selectedDate][mealKey] = { time: derived, source: 'derived' };
       state.checks[checkKey(selectedDate, mealKey, med.id)] = { status: 'done', actualAt: v, plannedAt: v };
       syncDateCompletion(selectedDate);
-      renderAll(); closeModal(); toast('已按用药时间反推并标记已服');
+      closeModal(); renderAll(); toast('已按用药时间反推并标记已服');
       return;
     }
 
@@ -956,6 +971,7 @@
   });
 
   document.addEventListener('change', function (e) {
+    if (e.target.id === 'drugTimeMed' || e.target.id === 'drugTimeInput') updateInverseHint();
     if (e.target.id === 'importFile') {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
@@ -970,6 +986,10 @@
       };
       reader.readAsText(file);
     }
+  });
+
+  document.addEventListener('input', function (e) {
+    if (e.target.id === 'drugTimeMed' || e.target.id === 'drugTimeInput') updateInverseHint();
   });
 
   if ('serviceWorker' in navigator) {
