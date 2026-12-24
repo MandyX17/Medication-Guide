@@ -98,29 +98,42 @@ button { cursor: pointer; }
 .pill-day { display: flex; gap: 4px; align-items: center; justify-content: center; }
 .pill {
   position: relative;
-  width: 15px; height: 15px;
+  width: 17px; height: 17px;
   flex: none;
   border-radius: 50%;
   padding: 0;
-  border: 1px solid var(--red-deep);
-  background: linear-gradient(135deg, #FFFFFF 0 45%, var(--red) 45% 100%);
-  box-shadow: inset -2px -2px 3px rgba(0,0,0,.16), inset 1px 1px 2px rgba(255,255,255,.7), 0 1px 2px rgba(142,42,42,.16);
+  border: 1px solid #8E2A2A;
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255,255,255,.96) 0 13%, rgba(255,255,255,0) 38%),
+    radial-gradient(circle at 68% 76%, #A93030 0%, var(--red) 52%, #DC6A62 100%);
+  box-shadow: inset -2px -2px 3px rgba(110,28,28,.3), inset 1px 1px 2px rgba(255,255,255,.8), 0 1px 2px rgba(142,42,42,.28);
   transition: transform .15s, box-shadow .2s;
+}
+.pill::before {
+  content: "";
+  position: absolute;
+  left: 2px; top: 3px;
+  width: 4px; height: 3px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.92);
+  transform: rotate(-30deg);
 }
 .pill:active { transform: scale(.92); }
 .pill.todo {
-  background: #F4F0EE;
-  border: 1px dashed #CDBDB7;
-  box-shadow: none;
+  border-color: #D8C4BE;
+  background:
+    radial-gradient(circle at 32% 26%, #FFFFFF 0 18%, #F3E9E5 62%, #E2D2CC 100%);
+  box-shadow: inset -1px -2px 2px rgba(120,90,85,.14), 0 1px 1px rgba(120,90,85,.08);
 }
+.pill.todo::before { background: rgba(255,255,255,.95); }
 .pill.next {
-  border: 1px solid var(--red);
-  box-shadow: 0 0 0 3px var(--red-soft);
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px var(--red-soft), inset -1px -2px 2px rgba(194,59,59,.18);
   animation: breathe 2.4s ease-in-out infinite;
 }
 @keyframes breathe {
-  0%, 100% { box-shadow: 0 0 0 2px var(--red-soft); }
-  50% { box-shadow: 0 0 0 5px var(--red-soft); }
+  0%, 100% { box-shadow: 0 0 0 2px var(--red-soft), inset -1px -2px 2px rgba(194,59,59,.18); }
+  50% { box-shadow: 0 0 0 5px var(--red-soft), inset -1px -2px 2px rgba(194,59,59,.18); }
 }
 .pill.flagged::after {
   content: "";
@@ -138,9 +151,16 @@ button { cursor: pointer; }
   padding-top: 10px;
 }
 .legend { display: inline-flex; align-items: center; gap: 5px; }
-.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: -1px; }
-.legend-done { background: linear-gradient(135deg, #fff 0 45%, var(--red) 45% 100%); border: 1px solid var(--red-deep); }
-.legend-todo { background: #F4F0EE; border: 1px dashed #CDBDB7; margin-left: 6px; }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; vertical-align: -1px; }
+.legend-done {
+  background: radial-gradient(circle at 30% 26%, #fff 0 14%, rgba(255,255,255,0) 40%), radial-gradient(circle at 68% 76%, #A93030 0%, var(--red) 55%, #DC6A62 100%);
+  border: 1px solid #8E2A2A;
+}
+.legend-todo {
+  background: radial-gradient(circle at 32% 26%, #fff 0 18%, #F3E9E5 62%, #E2D2CC 100%);
+  border: 1px solid #D8C4BE;
+  margin-left: 6px;
+}
 
 /* 日期切换 */
 .date-bar {
@@ -169,6 +189,39 @@ button { cursor: pointer; }
 .slot-title { font-size: 13px; font-weight: 600; color: var(--red-deep); letter-spacing: .02em; }
 .slot-status { font-size: 12px; color: var(--muted); }
 .slot-status.complete { color: var(--red); }
+
+.entry-row { display: flex; gap: 8px; margin-bottom: 9px; }
+.entry-btn {
+  flex: 1;
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  border: 1px solid var(--red-line);
+  background: var(--red-soft);
+  color: var(--red-deep);
+  border-radius: var(--radius-sm);
+  padding: 9px 6px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+}
+.entry-btn:active { background: #F6DDD7; border-color: var(--red); }
+.entry-btn.secondary {
+  background: var(--card);
+  border-color: var(--line);
+  color: var(--ink);
+}
+.entry-btn.secondary:active { background: var(--bg); }
+.entry-num {
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--red);
+  border-radius: 50%;
+  width: 16px; height: 16px;
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: none;
+}
+.entry-btn.secondary .entry-num { background: var(--muted); }
 
 /* 时间轴 */
 .timeline { position: relative; padding-left: 18px; }
