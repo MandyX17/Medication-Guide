@@ -123,9 +123,11 @@
       const parsed = JSON.parse(raw);
       const base = defaultState();
       const merged = Object.assign(base, parsed);
-      merged.meds = Array.isArray(parsed.meds) ? parsed.meds.map(normalizeMed) : makePresetMeds();
+      const isOld = !parsed.version || parsed.version < 2;
+      merged.meds = (Array.isArray(parsed.meds) && (parsed.meds.length || !isOld))
+        ? parsed.meds.map(normalizeMed) : makePresetMeds();
       // v1 写死的 07:30 / 18:30 不再作为默认预计餐时
-      if (!parsed.version || parsed.version < 2) merged.defaultMeals = { 1: '', 2: '' };
+      if (isOld) merged.defaultMeals = { 1: '', 2: '' };
       return merged;
     } catch (e) {
       return defaultState();
