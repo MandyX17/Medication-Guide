@@ -35,45 +35,74 @@
       </div>
     </header>
 
-    <section class="card progress-card" aria-label="疗程进度">
-      <div class="progress-head">
-        <div>
-          <div class="eyebrow" id="dayBadge"></div>
-          <div class="big-count"><span id="doneCount">1</span><span class="big-count-total"> / 28 颗</span></div>
-          <div class="encourage" id="encourage"></div>
+    <div id="homeView">
+      <section class="card progress-card" aria-label="疗程进度">
+        <div class="progress-head">
+          <div>
+            <div class="eyebrow" id="dayBadge"></div>
+            <div class="big-count"><span id="doneCount">1</span><span class="big-count-total"> / 28 颗</span></div>
+            <div class="encourage" id="encourage"></div>
+          </div>
+          <div class="progress-side">
+            <div class="side-line" id="dayProgress"></div>
+            <div class="side-line muted" id="endDate"></div>
+          </div>
         </div>
-        <div class="progress-side">
-          <div class="side-line" id="dayProgress"></div>
-          <div class="side-line muted" id="endDate"></div>
+        <div class="pill-grid" id="pillGrid"></div>
+        <div class="progress-foot">
+          <span id="missedStat"></span>
+          <span class="legend"><i class="legend-done"></i>已坚持 <i class="legend-todo"></i>待完成</span>
         </div>
+      </section>
+
+      <section class="card archive-entry" id="archiveEntry">
+        <div class="archive-entry-main">
+          <div class="archive-entry-label" id="archiveEntryLabel"></div>
+          <div class="archive-entry-sub" id="archiveEntrySub"></div>
+        </div>
+        <button class="btn sm" data-act="open-archive">查看档案</button>
+      </section>
+
+      <div class="sync-status" id="syncStatus">正在载入…</div>
+    </div>
+
+    <div id="archiveView" hidden>
+      <section class="card date-bar" aria-label="日期切换">
+        <button class="nav-btn" id="btnPrevDay" aria-label="前一天">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#8E2A2A" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div class="date-center">
+          <div class="date-title" id="dateTitle"></div>
+          <div class="date-sub" id="dateSub"></div>
+        </div>
+        <button class="nav-btn" id="btnNextDay" aria-label="后一天">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#8E2A2A" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </section>
+
+      <div class="archive-back-row">
+        <button class="btn ghost sm" data-act="close-archive">← 收起档案，返回药丸</button>
       </div>
-      <div class="pill-grid" id="pillGrid"></div>
-      <div class="progress-foot">
-        <span id="missedStat"></span>
-        <span class="legend"><i class="legend-done"></i>已坚持 <i class="legend-todo"></i>待完成</span>
-      </div>
-    </section>
 
-    <section class="card date-bar" aria-label="日期切换">
-      <button class="nav-btn" id="btnPrevDay" aria-label="前一天">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#8E2A2A" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-      </button>
-      <div class="date-center">
-        <div class="date-title" id="dateTitle"></div>
-        <div class="date-sub" id="dateSub"></div>
-      </div>
-      <button class="nav-btn" id="btnNextDay" aria-label="后一天">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#8E2A2A" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-      </button>
-    </section>
+      <div id="timeline"></div>
 
-    <div id="timeline"></div>
+      <section class="card" id="upcoming"></section>
 
-    <section class="card" id="upcoming"></section>
+      <section class="card" id="observations"></section>
+    </div>
 
-    <section class="card" id="observations"></section>
+    <footer class="foot-note">用药时间与剂量以医嘱为准 · 数据加密保存在你的云端</footer>
+  </div>
 
-    <footer class="foot-note">用药时间与剂量以医嘱为准 · 数据仅保存在本机</footer>
+  <div class="lock-screen" id="lockScreen" hidden>
+    <div class="lock-card">
+      <img src="icons/icon-192.png" alt="" class="lock-icon">
+      <h2>Medication Guide</h2>
+      <p>输入访问口令以解锁你的用药档案</p>
+      <input class="input" type="password" id="lockPass" placeholder="访问口令" autocomplete="off">
+      <button class="btn block" id="btnUnlock">解锁</button>
+      <div class="lock-error" id="lockError" hidden></div>
+    </div>
   </div>
 
   <div class="modal-backdrop" id="modalBackdrop" hidden>
@@ -89,6 +118,7 @@
   </div>
 
   <div class="toast" id="toast" hidden></div>
+  <script src="cloud.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

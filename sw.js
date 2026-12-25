@@ -1,8 +1,9 @@
-const CACHE = 'medtrack-v8';
+const CACHE = 'medtrack-v9';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
+  './cloud.js',
   './app.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
